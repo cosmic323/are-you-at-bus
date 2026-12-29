@@ -3,40 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172b3a">
+  <meta name="theme-color" content="#182638">
   <title>Bus Check</title>
   <style>
     *{box-sizing:border-box}
-    body{margin:0;min-height:100svh;display:grid;place-items:center;padding:22px;
+    body{margin:0;min-height:100svh;display:grid;place-items:center;padding:20px;
       font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;
-      background:linear-gradient(180deg,#6e9eaa 0%,#b8c9ad 48%,#e7b98a 100%);color:#fff3d6}
-    .scene{width:min(100%,480px);padding:24px 20px 22px;text-align:center;overflow:hidden;
-      border:4px solid #314c58;border-radius:9px;background:linear-gradient(180deg,rgba(30,62,75,.9),rgba(38,59,66,.96));
-      box-shadow:0 12px 0 #243e4a,0 24px 55px #20374666}
-    h1{margin:5px 0 15px;font-size:clamp(2rem,9vw,3rem);line-height:1.13;letter-spacing:-.07em;text-shadow:3px 3px 0 #192e3a}
-    .landscape{height:190px;position:relative;margin:0 -20px 19px;overflow:hidden;
-      background:linear-gradient(180deg,#789da0 0%,#b9b98e 72%,#d6a77c 100%)}
-    .moon{position:absolute;width:43px;height:43px;border-radius:50%;background:#ffe5ad;top:19px;right:14%;box-shadow:0 0 28px #ffe5ad77}
-    .cloud{position:absolute;top:32px;left:13%;width:70px;height:15px;border-radius:20px;background:#e7dfc0aa}
-    .cloud:before,.cloud:after{content:"";position:absolute;bottom:0;border-radius:50%;background:inherit}
-    .cloud:before{width:25px;height:25px;left:12px}.cloud:after{width:32px;height:32px;right:10px}
-    .hill{position:absolute;bottom:27px;width:250px;height:100px;border-radius:50% 50% 0 0;background:#648878}
-    .hill.a{left:-75px}.hill.b{right:-90px;bottom:18px;background:#7b9878}
-    .track{position:absolute;bottom:0;height:35px;width:100%;background:#48575a;border-top:3px solid #e9c58c}
-    .track:after{content:"";position:absolute;left:0;right:0;top:15px;border-top:3px dashed #e8d7b2}
-    .bus{position:absolute;z-index:2;bottom:22px;left:calc(50% - 76px);width:152px;height:67px;
-      border:3px solid #334b53;border-radius:12px 15px 5px 5px;background:#e8bd72;box-shadow:0 5px 0 #344d50;animation:bob 2.8s ease-in-out infinite}
-    .bus:before{content:"";position:absolute;left:10px;top:10px;width:88px;height:25px;border:3px solid #425d60;border-radius:4px;background:#789da0}
-    .bus:after{content:"BUS";position:absolute;right:9px;top:18px;color:#334b53;font-size:10px;font-weight:900}
-    .wheel{position:absolute;bottom:-10px;width:22px;height:22px;border:4px solid #d7d0b9;border-radius:50%;background:#283c46}
-    .wheel.left{left:20px}.wheel.right{right:20px}
+      background:linear-gradient(180deg,#17283c 0%,#59475c 48%,#d18a69 100%);color:#fff0cf}
+    .scene{width:min(100%,500px);padding:22px 20px 23px;text-align:center;overflow:hidden;
+      border:3px solid #26394b;border-radius:8px;
+      background:linear-gradient(180deg,#263c50 0%,#1c3041 100%);
+      box-shadow:0 10px 0 #101f30,0 24px 60px #101b2c88}
+    h1{margin:5px 0 16px;font-size:clamp(1.9rem,8vw,2.8rem);line-height:1.13;letter-spacing:-.07em;
+      color:#fff0d0;text-shadow:3px 3px 0 #17283c}
+    .landscape{height:230px;position:relative;margin:0 -20px 20px;overflow:hidden;
+      background:linear-gradient(180deg,#293b55 0%,#806071 57%,#e49a70 100%)}
+    .sun{position:absolute;width:52px;height:52px;right:13%;top:28px;border-radius:50%;
+      background:#ffd49a;box-shadow:0 0 35px #ffca9177}
+    .haze{position:absolute;left:0;right:0;bottom:64px;height:50px;
+      background:linear-gradient(180deg,transparent,#e8a17b55)}
+    .skyline{position:absolute;left:0;right:0;bottom:48px;height:125px}
+    .building{position:absolute;bottom:0;border:1px solid #27384b;
+      background-color:#34465a;
+      background-image:repeating-linear-gradient(90deg,transparent 0 9px,#f5c58b55 10px 12px),
+        repeating-linear-gradient(0deg,transparent 0 12px,#f5c58b44 13px 15px)}
+    .b1{left:0;width:48px;height:70px;background-color:#405168}
+    .b2{left:42px;width:57px;height:105px;background-color:#293c52}
+    .b3{left:94px;width:43px;height:82px;background-color:#536176}
+    .b4{left:132px;width:58px;height:118px;background-color:#30445b}
+    .b5{left:185px;width:43px;height:89px;background-color:#4a5368}
+    .b6{right:125px;width:49px;height:100px;background-color:#34465d}
+    .b7{right:77px;width:62px;height:126px;background-color:#293c54}
+    .b8{right:25px;width:55px;height:78px;background-color:#4a5366}
+    .b9{right:-8px;width:42px;height:95px;background-color:#35465b}
+    .tower{position:absolute;bottom:0;left:48%;width:30px;height:151px;
+      background:linear-gradient(90deg,#26384e,#526078 48%,#26384e);
+      clip-path:polygon(43% 0,57% 0,62% 9%,62% 100%,0 100%,0 9%)}
+    .tower:after{content:"";position:absolute;left:13px;top:0;width:3px;height:100%;
+      background:#f4c48a66}
+    .palm{position:absolute;z-index:2;bottom:49px;width:5px;height:77px;
+      background:#283b42;transform:rotate(5deg);transform-origin:bottom}
+    .palm:before{content:"";position:absolute;left:-24px;top:-8px;width:52px;height:28px;
+      border-top:4px solid #263d3e;border-radius:50%;
+      box-shadow:0 -7px 0 -2px #263d3e,0 7px 0 -2px #263d3e}
+    .palm.left{left:7%;height:72px}
+    .palm.right{right:8%;height:84px;transform:rotate(-5deg)}
+    .street{position:absolute;bottom:0;left:0;right:0;height:55px;
+      background:linear-gradient(180deg,#4b4b54,#252f3b);border-top:3px solid #e9b17f}
+    .street:before{content:"";position:absolute;left:0;right:0;top:25px;
+      border-top:3px dashed #f4d4a2aa}
+    .sidewalk{position:absolute;bottom:52px;left:0;right:0;height:8px;background:#b77f6b}
+    .bus{position:absolute;z-index:4;bottom:39px;left:calc(50% - 79px);width:158px;height:70px;
+      border:3px solid #253b4b;border-radius:12px 15px 5px 5px;
+      background:linear-gradient(180deg,#f4cf86 0 70%,#d69b61 70%);
+      box-shadow:0 5px 0 #263b4a;animation:bob 2.8s ease-in-out infinite}
+    .bus:before{content:"";position:absolute;left:10px;top:10px;width:91px;height:27px;
+      border:3px solid #354c5a;border-radius:4px;
+      background:linear-gradient(135deg,#91a9a9,#536f7e)}
+    .bus:after{content:"";position:absolute;right:8px;top:18px;width:27px;height:25px;
+      border-left:3px solid #354c5a;background:linear-gradient(90deg,transparent 48%,#354c5a 49% 54%,transparent 55%)}
+    .wheel{position:absolute;bottom:-11px;width:23px;height:23px;border:4px solid #e5d5b5;
+      border-radius:50%;background:#263744}
+    .wheel.left{left:19px}.wheel.right{right:19px}
     @keyframes bob{50%{transform:translateY(-4px)}}
-    button{width:100%;padding:17px 12px;border:0;border-radius:5px;background:#ffd36e;color:#273d45;
-      box-shadow:0 6px 0 #b88945;font:900 clamp(.9rem,4vw,1.08rem) ui-monospace,"SFMono-Regular",Consolas,monospace;
-      letter-spacing:.04em;cursor:pointer}
-    button:active{transform:translateY(4px);box-shadow:0 2px 0 #b88945}
+    button{width:100%;padding:17px 12px;border:0;border-radius:5px;background:#ffd078;color:#263b4a;
+      box-shadow:0 6px 0 #ae784f;font:900 clamp(.85rem,4vw,1.05rem) ui-monospace,"SFMono-Regular",Consolas,monospace;
+      letter-spacing:.025em;cursor:pointer}
+    button:active{transform:translateY(4px);box-shadow:0 2px 0 #ae784f}
     button:focus-visible{outline:3px solid white;outline-offset:5px}
     button:disabled{background:#a8d6ad;box-shadow:0 6px 0 #648c6b;cursor:default;transform:none}
+    @media(max-width:390px){.landscape{height:210px}.tower{left:47%}.b7{right:67px}}
     @media(prefers-reduced-motion:reduce){.bus{animation:none}}
   </style>
 </head>
@@ -44,8 +80,16 @@
   <main class="scene">
     <h1>Are you on the bus yet?</h1>
     <div class="landscape" aria-hidden="true">
-      <div class="moon"></div><div class="cloud"></div><div class="hill a"></div><div class="hill b"></div>
-      <div class="bus"><i class="wheel left"></i><i class="wheel right"></i></div><div class="track"></div>
+      <div class="sun"></div><div class="haze"></div>
+      <div class="skyline">
+        <i class="building b1"></i><i class="building b2"></i><i class="building b3"></i>
+        <i class="building b4"></i><i class="building b5"></i><i class="building b6"></i>
+        <i class="building b7"></i><i class="building b8"></i><i class="building b9"></i>
+        <i class="tower"></i>
+      </div>
+      <i class="palm left"></i><i class="palm right"></i>
+      <div class="sidewalk"></div><div class="street"></div>
+      <div class="bus"><i class="wheel left"></i><i class="wheel right"></i></div>
     </div>
     <button id="checkin" type="button">Press when you're on the bus</button>
   </main>

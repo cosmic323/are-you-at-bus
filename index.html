@@ -3,83 +3,96 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071525">
-  <meta name="description" content="A little message for someone special.">
-  <title>Next Stop: You ❤️</title>
+  <meta name="theme-color" content="#172b3a">
+  <meta name="description" content="A very important bus status check.">
+  <title>BUS QUEST // Status Check</title>
   <style>
-    :root { color-scheme: dark; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100svh; display: grid; place-items: center;
-      padding: 24px; overflow-x: hidden; color: #f5f7fb;
-      font-family: ui-rounded, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(ellipse at 50% 5%, rgba(35,105,157,.28), transparent 48%),
-        linear-gradient(160deg, #0b2035 0%, #071525 58%, #050d18 100%);
-    }
-    .scene { width: min(100%, 440px); text-align: center; }
-    .eyebrow { color: #9eb8ce; font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; }
-    h1 { margin: 10px 0 6px; font-size: clamp(2.1rem, 10vw, 3.25rem); line-height: 1.04; letter-spacing: -.055em; }
-    h1 span { color: #ffcf65; }
-    .sub { margin: 0; color: #afc1d1; font-size: .98rem; }
-    .route { display: flex; align-items: center; gap: 9px; margin: 28px 0 13px; color: #91a9bd; font-size: .68rem; letter-spacing: .14em; }
-    .route:before, .route:after { content: ""; height: 1px; flex: 1; background: #29445b; }
-    .sign {
-      display: inline-block; max-width: 100%; padding: 10px 15px; border: 1px solid #876c36;
-      border-radius: 7px; background: #211d12; color: #ffd66f;
-      font: 800 .84rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
-      letter-spacing: .16em; box-shadow: 0 0 22px rgba(255,198,75,.09), inset 0 0 12px rgba(255,198,75,.06);
-    }
-    .road { position: relative; height: 166px; margin: 18px -24px 24px; overflow: hidden; }
-    .skyline { position: absolute; inset: 0 0 37px; opacity: .62; background:
-      linear-gradient(to top, #142b40 0 56%, transparent 56%) 4% 100%/42px 90px no-repeat,
-      linear-gradient(to top, #18334b 0 72%, transparent 72%) 18% 100%/55px 118px no-repeat,
-      linear-gradient(to top, #10283e 0 64%, transparent 64%) 38% 100%/48px 100px no-repeat,
-      linear-gradient(to top, #18334b 0 80%, transparent 80%) 61% 100%/58px 128px no-repeat,
-      linear-gradient(to top, #122b42 0 60%, transparent 60%) 82% 100%/48px 94px no-repeat,
-      linear-gradient(to top, #1b3850 0 75%, transparent 75%) 98% 100%/42px 120px no-repeat;
-    }
-    .roadway { position: absolute; bottom: 0; left: -5%; width: 110%; height: 43px; background: #101c29; border-top: 2px solid #314456; }
-    .roadway:after { content: ""; position: absolute; left: 0; right: 0; top: 20px; border-top: 2px dashed #66717a; opacity: .65; }
-    .bus {
-      position: absolute; z-index: 2; bottom: 27px; left: -190px; width: 170px; height: 78px;
-      border: 2px solid #dce8ed; border-radius: 13px 17px 7px 7px;
-      background: linear-gradient(180deg, #f4f7f6 0 17%, #2478ad 17% 100%);
-      box-shadow: 0 9px 18px #02091488; animation: arrive 8s ease-in-out infinite;
-    }
-    .bus:before { content: ""; position: absolute; left: 12px; top: 20px; width: 100px; height: 27px; border-radius: 4px; background: #16354d; border: 2px solid #b8d2df; }
-    .bus:after { content: "METRO"; position: absolute; right: 8px; top: 27px; color: white; font-size: 9px; font-weight: 900; letter-spacing: .08em; }
-    .wheel { position: absolute; bottom: -8px; width: 23px; height: 23px; border: 5px solid #9eabb3; border-radius: 50%; background: #101820; }
-    .wheel.one { left: 24px; } .wheel.two { right: 24px; }
-    @keyframes arrive { 0% { transform: translateX(0); } 55%, 78% { transform: translateX(calc(50vw + 100px)); } 100% { transform: translateX(calc(100vw + 220px)); } }
-    .note {
-      padding: 25px 22px 23px; border: 1px solid #29445b; border-radius: 19px;
-      background: linear-gradient(145deg, rgba(21,44,65,.94), rgba(11,28,45,.96));
-      box-shadow: 0 18px 55px #0005;
-    }
-    .heart { color: #ff8e9b; font-size: 1.35rem; }
-    .message { margin: 10px 0 0; font-size: clamp(1.12rem, 4.7vw, 1.32rem); line-height: 1.55; }
-    .footer { margin-top: 19px; color: #8199ad; font-size: .78rem; letter-spacing: .04em; }
-    @media (prefers-reduced-motion: reduce) { .bus { animation: none; left: calc(50% - 85px); } }
+    :root { color-scheme: dark; --ink:#203346; --cream:#fff3d6; --gold:#ffd36e; --pink:#f29b9b; --green:#a8d6ad; }
+    * { box-sizing:border-box }
+    body { margin:0; min-height:100svh; display:grid; place-items:center; padding:22px; color:var(--cream);
+      font-family:ui-monospace, "SFMono-Regular", Consolas, monospace;
+      background:linear-gradient(180deg,#6e9eaa 0%,#b8c9ad 48%,#e7b98a 100%); overflow-x:hidden; }
+    .scene { width:min(100%,480px); position:relative; padding:25px 20px 22px; text-align:center; overflow:hidden;
+      border:4px solid #314c58; border-radius:9px; background:linear-gradient(180deg,rgba(30,62,75,.88),rgba(38,59,66,.94));
+      box-shadow:0 12px 0 #243e4a,0 24px 55px #20374666; }
+    .scene:before { content:""; position:absolute; inset:8px; border:1px dashed #f9dda77a; pointer-events:none; }
+    .content { position:relative; z-index:1 }
+    .topline { color:#f6d99d; font-size:.68rem; letter-spacing:.22em; }
+    h1 { margin:13px 0 5px; font-size:clamp(2rem,9vw,3rem); line-height:1.1; letter-spacing:-.08em; text-shadow:3px 3px 0 #192e3a; }
+    .subtitle { margin:0; color:#d4e0cf; font-size:.78rem; line-height:1.6; }
+    .landscape { height:170px; position:relative; margin:14px -20px 10px; overflow:hidden;
+      background:linear-gradient(180deg,#789da0 0%,#b9b98e 72%,#d6a77c 100%); }
+    .moon { position:absolute; width:43px; height:43px; border-radius:50%; background:#ffe5ad; top:19px; right:14%; box-shadow:0 0 28px #ffe5ad77; }
+    .cloud { position:absolute; top:32px; left:13%; width:70px; height:15px; border-radius:20px; background:#e7dfc0aa; }
+    .cloud:after,.cloud:before { content:""; position:absolute; bottom:0; border-radius:50%; background:inherit; }
+    .cloud:before { width:25px;height:25px;left:12px }.cloud:after { width:32px;height:32px;right:10px }
+    .hill { position:absolute; bottom:27px; width:250px;height:100px;border-radius:50% 50% 0 0; background:#648878; }
+    .hill.a { left:-75px }.hill.b { right:-90px; bottom:18px; background:#7b9878; }
+    .track { position:absolute; bottom:0; height:35px; width:100%; background:#48575a; border-top:3px solid #e9c58c; }
+    .track:after { content:"";position:absolute;left:0;right:0;top:15px;border-top:3px dashed #e8d7b2; }
+    .bus { position:absolute; z-index:2; bottom:22px; left:calc(50% - 76px); width:152px;height:67px;
+      border:3px solid #334b53;border-radius:12px 15px 5px 5px;background:#e8bd72;box-shadow:0 5px 0 #344d50; animation:bob 2.8s ease-in-out infinite; }
+    .bus:before { content:"";position:absolute;left:10px;top:10px;width:88px;height:25px;border:3px solid #425d60;border-radius:4px;background:#789da0; }
+    .bus:after { content:"BUS";position:absolute;right:9px;top:18px;color:#334b53;font-size:10px;font-weight:900; }
+    .wheel { position:absolute;bottom:-10px;width:22px;height:22px;border:4px solid #d7d0b9;border-radius:50%;background:#283c46; }
+    .wheel.left {left:20px}.wheel.right{right:20px}
+    @keyframes bob { 50% { transform:translateY(-4px) } }
+    .panel { padding:17px 13px 15px; border:2px solid #e5c58d; background:#203d49; box-shadow:inset 0 0 0 3px #203d49,inset 0 0 0 4px #e5c58d; }
+    .prompt { margin:0 0 13px; font-size:clamp(1rem,4.5vw,1.22rem); line-height:1.5; color:#fff0ce; }
+    button { font:inherit; cursor:pointer; border:0; border-radius:5px; padding:13px 15px; font-weight:900; letter-spacing:.06em; transition:transform .12s,filter .12s; }
+    button:hover { filter:brightness(1.1); transform:translateY(-2px) }
+    button:active { transform:translateY(2px) }
+    button:focus-visible { outline:3px solid white; outline-offset:4px }
+    .start { width:100%; color:#273d45; background:var(--gold); box-shadow:0 5px 0 #b88945; }
+    .choices { display:none; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+    .choices.show { display:grid }
+    .yes { background:var(--green);color:#233e3c;box-shadow:0 4px 0 #648c6b }
+    .no { background:var(--pink);color:#4a3035;box-shadow:0 4px 0 #aa686b }
+    .reply { min-height:2.7em; margin:14px 0 0; color:#f6d99d; font-size:.82rem; line-height:1.55; }
+    .footer { margin-top:14px; color:#c0d0c1; font-size:.63rem; letter-spacing:.13em; }
+    @media(prefers-reduced-motion:reduce){.bus{animation:none}}
   </style>
 </head>
 <body>
   <main class="scene">
-    <div class="eyebrow">A tiny transit announcement</div>
-    <h1>Next stop: <span>you.</span></h1>
-    <p class="sub">A little message for my favorite passenger.</p>
-    <div class="route">LOS ANGELES · LINE TO YOUR HEART</div>
-    <div class="sign" aria-label="Next stop: you">NEXT STOP&nbsp; ✦ &nbsp;YOU ♥</div>
-    <div class="road" aria-hidden="true">
-      <div class="skyline"></div>
-      <div class="bus"><i class="wheel one"></i><i class="wheel two"></i></div>
-      <div class="roadway"></div>
+    <div class="content">
+      <div class="topline">★ BUS QUEST // STATUS CHECK ★</div>
+      <h1>WHERE ARE<br>YOU, TRAVELER?</h1>
+      <p class="subtitle">A journey of questionable scheduling.</p>
+      <div class="landscape" aria-hidden="true">
+        <div class="moon"></div><div class="cloud"></div><div class="hill a"></div><div class="hill b"></div>
+        <div class="bus"><i class="wheel left"></i><i class="wheel right"></i></div><div class="track"></div>
+      </div>
+      <section class="panel">
+        <p class="prompt">Your mission, should you choose to acknowledge it:</p>
+        <button class="start" id="ask" type="button">ARE YOU ON THE BUS YET?</button>
+        <div class="choices" id="choices">
+          <button class="yes" id="yes" type="button">YES ✓</button>
+          <button class="no" id="no" type="button">NO ✕</button>
+        </div>
+        <p class="reply" id="reply" role="status" aria-live="polite"></p>
+      </section>
+      <div class="footer">PLEASE SELECT YOUR CURRENT SIDE QUEST STATUS</div>
     </div>
-    <section class="note" aria-label="Message">
-      <div class="heart" aria-hidden="true">♥</div>
-      <p class="message">Hey, let me know when you're on the bus, okay? Hope you have a safe ride. ❤️</p>
-    </section>
-    <div class="footer">No rush. Just thinking of you. ♥</div>
   </main>
+  <script>
+    const ask = document.getElementById('ask');
+    const choices = document.getElementById('choices');
+    const reply = document.getElementById('reply');
+    ask.addEventListener('click', () => {
+      choices.classList.add('show');
+      reply.textContent = 'Choose wisely. The bus does not wait for character development.';
+      ask.textContent = 'STATUS REQUESTED ✓';
+      ask.disabled = true;
+    });
+    document.getElementById('yes').addEventListener('click', () => {
+      reply.textContent = 'QUEST UPDATE: ON BOARD. Excellent. Avoid becoming a side quest. 🚌';
+      choices.classList.remove('show');
+    });
+    document.getElementById('no').addEventListener('click', () => {
+      reply.textContent = 'QUEST UPDATE: NOT YET. The bus is not going to collect you like a lost woodland creature. MOVE.';
+      choices.classList.remove('show');
+    });
+  </script>
 </body>
 </html>

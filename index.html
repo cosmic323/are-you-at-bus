@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080d20">
-  <title>Quest: Catch the Bus</title>
+  <title>Bus Bingo — Side Quest</title>
   <style>
     *{box-sizing:border-box}
     :root{color-scheme:dark}
@@ -117,6 +117,21 @@
     .reward strong{display:block;margin-bottom:4px;color:#a8f0c9;font-size:.9rem}
     .safety{margin:12px 0 0;color:#8292b5;font-size:.68rem;line-height:1.45;text-align:center}
     @keyframes pop{from{opacity:0;transform:translateY(7px) scale(.98)}to{opacity:1;transform:none}}
+
+    .score-panel{display:flex;justify-content:space-between;align-items:center;margin:0 0 13px;padding:13px 15px;border:1px solid #f4c66f44;border-radius:13px;background:linear-gradient(110deg,#f4c66f18,#8ee2bd0b)}
+    .score-panel>div{display:grid;gap:2px}.score-caption{color:#aebcdb;font-size:.62rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+    .score-panel strong{color:#fff1cc;font-size:1.7rem;line-height:1}.score-goal{text-align:right}
+    .bingo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .bingo-tile{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:12px 10px;border:1px solid #8295bf35;border-radius:13px;background:#ffffff07;text-align:left}
+    .tile-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}.tile-emoji{font-size:1.35rem}
+    .tile-count{min-width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#f4c66f20;color:#ffdc8a;font-weight:950;font-variant-numeric:tabular-nums}
+    .bingo-tile>strong{color:#fff3d8;font-size:.83rem;line-height:1.2}.bingo-tile small{min-height:35px;margin:5px 0 10px;color:#aebcdb;font-size:.68rem;line-height:1.35}
+    .count-button{width:100%;min-height:38px;padding:9px 6px;border:1px solid #f4c66f55;border-radius:9px;background:#f4c66f18;color:#ffe1a0;box-shadow:none;font-size:.7rem;font-weight:900;letter-spacing:0}
+    .count-button:hover{background:#f4c66f30;transform:translateY(-1px);box-shadow:none}.count-button:active{transform:translateY(1px);box-shadow:none}
+    .bingo-progress{margin-top:16px}.bingo-actions{display:flex;justify-content:center;margin-top:12px}
+    .reset-button{width:auto;min-height:38px;padding:8px 14px;border:1px solid #91a3ca44;border-radius:9px;background:#ffffff0a;color:#bdc9e2;box-shadow:none;font-size:.72rem}
+    .reset-button:hover{background:#ffffff14;transform:none;box-shadow:none}.reset-button:active{transform:translateY(1px);box-shadow:none}
+    .bingo-tile.scored{border-color:#f4c66f77;background:#f4c66f0c}
     @media(max-width:390px){.scene{padding:18px 16px}.city{margin-left:-7px;margin-right:-7px}.tower{left:47%}}
     @media(prefers-reduced-motion:reduce){.bus,.monkey{animation:none}button{transition:none}}
   </style>
@@ -124,8 +139,8 @@
 <body>
   <main class="scene">
     <div class="eyebrow">Side Quest · 01</div>
-    <h1>Catch the Bus</h1>
-    <p class="objective"><strong>OBJECTIVE:</strong> Complete today's tiny adventure.</p>
+    <h1>Bus Bingo</h1>
+    <p class="objective"><strong>OBJECTIVE:</strong> Board the bus. Spot the chaos. Score points.</p>
     <div class="city" aria-hidden="true">
       <div class="stars"></div><div class="moon"></div><div class="glow"></div>
       <div class="skyline">
@@ -138,38 +153,57 @@
       <div class="curb"></div><div class="road"></div><div class="reflection"></div>
       <div class="bus"><span class="monkey">🐒</span><span class="route">QUEST 01</span><i class="wheel left"></i><i class="wheel right"></i></div>
     </div>
-    <section class="quest" aria-labelledby="quest-title">
-      <p class="quest-kicker">Today's mission · 3 clues</p>
-      <h2 id="quest-title">The Passenger Detective 🕵️</h2>
-      <p class="quest-copy">Your mission: turn an ordinary ride into a tiny adventure. Spot these three things and check them off. No photos or talking to strangers required—just use your imagination.</p>
-      <div class="tasks">
-        <label class="task"><input type="checkbox"> <span><strong>Color scout:</strong> Find the most unexpectedly beautiful color you can see.</span></label>
-        <label class="task"><input type="checkbox"> <span><strong>Secret sign:</strong> Spot a sign, sticker, or symbol. What secret message would it send?</span></label>
-        <label class="task"><input type="checkbox"> <span><strong>Main character moment:</strong> Notice one little thing that makes this ride feel like a movie scene.</span></label>
+    <section class="quest bingo" aria-labelledby="quest-title">
+      <p class="quest-kicker">Today's mini-game · Bus bingo</p>
+      <h2 id="quest-title">The Bus Bingo Board 🚌</h2>
+      <p class="quest-copy">You're on board. Keep your eyes open, tap a category when you spot it, and see how high your ride score gets. Keep it playful—these are silly observations, not diagnoses.</p>
+      <div class="score-panel"><div><span class="score-caption">Ride score</span><strong id="total-score">0</strong></div><div class="score-goal"><span class="score-caption">Bingo target</span><strong>10</strong></div></div>
+      <div class="bingo-grid">
+        <div class="bingo-tile"><div class="tile-top"><span class="tile-emoji">🤪</span><span class="tile-count" id="count-chaos">0</span></div><strong>Crackhead energy</strong><small>Something chaotic or wildly unexpected happens.</small><button class="count-button" data-category="chaos">+ I spotted it</button></div>
+        <div class="bingo-tile"><div class="tile-top"><span class="tile-emoji">👵</span><span class="tile-count" id="count-elder">0</span></div><strong>Old Person</strong><small>An older passenger has entered the scene.</small><button class="count-button" data-category="elder">+ I spotted it</button></div>
+        <div class="bingo-tile"><div class="tile-top"><span class="tile-emoji">🎭</span><span class="tile-count" id="count-main">0</span></div><strong>Main Character</strong><small>Someone makes an entrance or owns the moment.</small><button class="count-button" data-category="main">+ I spotted it</button></div>
+        <div class="bingo-tile"><div class="tile-top"><span class="tile-emoji">🐢</span><span class="tile-count" id="count-slow">0</span></div><strong>Slow Driver</strong><small>The bus is moving at approximately snail speed.</small><button class="count-button" data-category="slow">+ I spotted it</button></div>
+        <div class="bingo-tile"><div class="tile-top"><span class="tile-emoji">🗑️</span><span class="tile-count" id="count-dirty">0</span></div><strong>Dirty Bus</strong><small>Spot a mess, mystery stain, or questionable seat.</small><button class="count-button" data-category="dirty">+ I spotted it</button></div>
+        <div class="bingo-tile"><div class="tile-top"><span class="tile-emoji">✨</span><span class="tile-count" id="count-clean">0</span></div><strong>Clean Bus</strong><small>A surprisingly spotless seat or corner.</small><button class="count-button" data-category="clean">+ I spotted it</button></div>
+        <div class="bingo-tile"><div class="tile-top"><span class="tile-emoji">🎬</span><span class="tile-count" id="count-event">0</span></div><strong>Unexpected Bus Event</strong><small>Anything happens that deserves its own episode.</small><button class="count-button" data-category="event">+ I spotted it</button></div>
       </div>
-      <div class="progress-wrap"><span>Quest progress</span><span id="progress-label">0 / 3 clues</span></div>
-      <div class="track" role="progressbar" aria-label="Quest progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" id="progress"><div class="fill" id="fill"></div></div>
-      <div class="reward" id="reward" role="status" aria-live="polite">
-        <strong>🏆 QUEST COMPLETE · Certified City Explorer</strong>
-        You turned a regular bus ride into a story. Your reward: one imaginary crown, unlimited bragging rights, and a very proud monkey. 👑🐒
-      </div>
-      <p class="safety">Stay comfy, stay aware of your surroundings, and never do anything that distracts you from travelling safely.</p>
+      <div class="bingo-progress"><div class="progress-wrap"><span>Road to bingo</span><span id="progress-label">0 / 10 points</span></div><div class="track" role="progressbar" aria-label="Progress toward bingo" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progress"><div class="fill" id="fill"></div></div></div>
+      <div class="reward" id="reward" role="status" aria-live="polite"><strong>🏆 BINGO! BUS LEGEND UNLOCKED</strong>You survived the ride and documented the chaos. The monkey salutes you. 🫡🐒</div>
+      <div class="bingo-actions"><button class="reset-button" id="reset-game" type="button">↻ Reset this ride</button></div>
+      <p class="safety">Just observe—no photos, no confrontation, and keep your attention on your surroundings and your stop.</p>
     </section>
   </main>
   <script>
-    const tasks=[...document.querySelectorAll('.task input')];
+    const categories=['chaos','elder','main','slow','dirty','clean','event'];
+    const scores=Object.fromEntries(categories.map(category=>[category,0]));
+    const total=document.getElementById('total-score');
     const label=document.getElementById('progress-label');
     const fill=document.getElementById('fill');
     const progress=document.getElementById('progress');
     const reward=document.getElementById('reward');
-    function updateQuest(){
-      const done=tasks.filter(task=>task.checked).length;
-      label.textContent=done+' / 3 clues';
-      fill.style.width=(done/3*100)+'%';
-      progress.setAttribute('aria-valuenow',String(done));
-      if(done===3) reward.classList.add('show');
+    function updateGame(){
+      const sum=Object.values(scores).reduce((a,b)=>a+b,0);
+      total.textContent=String(sum);
+      label.textContent=sum+' / 10 points';
+      fill.style.width=Math.min(sum/10*100,100)+'%';
+      progress.setAttribute('aria-valuenow',String(Math.min(sum,10)));
+      categories.forEach(category=>{
+        document.getElementById('count-'+category).textContent=String(scores[category]);
+        document.getElementById('count-'+category).closest('.bingo-tile').classList.toggle('scored',scores[category]>0);
+      });
+      reward.classList.toggle('show',sum>=10);
     }
-    tasks.forEach(task=>task.addEventListener('change',updateQuest));
+    document.querySelectorAll('.count-button').forEach(button=>{
+      button.addEventListener('click',()=>{
+        scores[button.dataset.category]+=1;
+        updateGame();
+      });
+    });
+    document.getElementById('reset-game').addEventListener('click',()=>{
+      categories.forEach(category=>scores[category]=0);
+      updateGame();
+    });
+    updateGame();
   </script>
 </body>
 </html>

@@ -3,93 +3,131 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#182638">
+  <meta name="theme-color" content="#080d20">
   <title>Bus Check</title>
   <style>
     *{box-sizing:border-box}
-    body{margin:0;min-height:100svh;display:grid;place-items:center;padding:20px;
-      font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;
-      background:linear-gradient(180deg,#17283c 0%,#59475c 48%,#d18a69 100%);color:#fff0cf}
-    .scene{width:min(100%,500px);padding:22px 20px 23px;text-align:center;overflow:hidden;
-      border:3px solid #26394b;border-radius:8px;
-      background:linear-gradient(180deg,#263c50 0%,#1c3041 100%);
-      box-shadow:0 10px 0 #101f30,0 24px 60px #101b2c88}
-    h1{margin:5px 0 16px;font-size:clamp(1.9rem,8vw,2.8rem);line-height:1.13;letter-spacing:-.07em;
-      color:#fff0d0;text-shadow:3px 3px 0 #17283c}
-    .landscape{height:230px;position:relative;margin:0 -20px 20px;overflow:hidden;
-      background:linear-gradient(180deg,#293b55 0%,#806071 57%,#e49a70 100%)}
-    .sun{position:absolute;width:52px;height:52px;right:13%;top:28px;border-radius:50%;
-      background:#ffd49a;box-shadow:0 0 35px #ffca9177}
-    .haze{position:absolute;left:0;right:0;bottom:64px;height:50px;
-      background:linear-gradient(180deg,transparent,#e8a17b55)}
-    .skyline{position:absolute;left:0;right:0;bottom:48px;height:125px}
-    .building{position:absolute;bottom:0;border:1px solid #27384b;
-      background-color:#34465a;
-      background-image:repeating-linear-gradient(90deg,transparent 0 9px,#f5c58b55 10px 12px),
-        repeating-linear-gradient(0deg,transparent 0 12px,#f5c58b44 13px 15px)}
-    .b1{left:0;width:48px;height:70px;background-color:#405168}
-    .b2{left:42px;width:57px;height:105px;background-color:#293c52}
-    .b3{left:94px;width:43px;height:82px;background-color:#536176}
-    .b4{left:132px;width:58px;height:118px;background-color:#30445b}
-    .b5{left:185px;width:43px;height:89px;background-color:#4a5368}
-    .b6{right:125px;width:49px;height:100px;background-color:#34465d}
-    .b7{right:77px;width:62px;height:126px;background-color:#293c54}
-    .b8{right:25px;width:55px;height:78px;background-color:#4a5366}
-    .b9{right:-8px;width:42px;height:95px;background-color:#35465b}
-    .tower{position:absolute;bottom:0;left:48%;width:30px;height:151px;
-      background:linear-gradient(90deg,#26384e,#526078 48%,#26384e);
-      clip-path:polygon(43% 0,57% 0,62% 9%,62% 100%,0 100%,0 9%)}
-    .tower:after{content:"";position:absolute;left:13px;top:0;width:3px;height:100%;
-      background:#f4c48a66}
-    .palm{position:absolute;z-index:2;bottom:49px;width:5px;height:77px;
-      background:#283b42;transform:rotate(5deg);transform-origin:bottom}
-    .palm:before{content:"";position:absolute;left:-24px;top:-8px;width:52px;height:28px;
-      border-top:4px solid #263d3e;border-radius:50%;
-      box-shadow:0 -7px 0 -2px #263d3e,0 7px 0 -2px #263d3e}
-    .palm.left{left:7%;height:72px}
-    .palm.right{right:8%;height:84px;transform:rotate(-5deg)}
-    .street{position:absolute;bottom:0;left:0;right:0;height:55px;
-      background:linear-gradient(180deg,#4b4b54,#252f3b);border-top:3px solid #e9b17f}
-    .street:before{content:"";position:absolute;left:0;right:0;top:25px;
-      border-top:3px dashed #f4d4a2aa}
-    .sidewalk{position:absolute;bottom:52px;left:0;right:0;height:8px;background:#b77f6b}
-    .bus{position:absolute;z-index:4;bottom:39px;left:calc(50% - 79px);width:158px;height:70px;
-      border:3px solid #253b4b;border-radius:12px 15px 5px 5px;
-      background:linear-gradient(180deg,#f4cf86 0 70%,#d69b61 70%);
-      box-shadow:0 5px 0 #263b4a;animation:bob 2.8s ease-in-out infinite}
-    .bus:before{content:"";position:absolute;left:10px;top:10px;width:91px;height:27px;
-      border:3px solid #354c5a;border-radius:4px;
-      background:linear-gradient(135deg,#91a9a9,#536f7e)}
-    .bus:after{content:"";position:absolute;right:8px;top:18px;width:27px;height:25px;
-      border-left:3px solid #354c5a;background:linear-gradient(90deg,transparent 48%,#354c5a 49% 54%,transparent 55%)}
-    .wheel{position:absolute;bottom:-11px;width:23px;height:23px;border:4px solid #e5d5b5;
-      border-radius:50%;background:#263744}
-    .wheel.left{left:19px}.wheel.right{right:19px}
-    @keyframes bob{50%{transform:translateY(-4px)}}
-    button{width:100%;padding:17px 12px;border:0;border-radius:5px;background:#ffd078;color:#263b4a;
-      box-shadow:0 6px 0 #ae784f;font:900 clamp(.85rem,4vw,1.05rem) ui-monospace,"SFMono-Regular",Consolas,monospace;
-      letter-spacing:.025em;cursor:pointer}
-    button:active{transform:translateY(4px);box-shadow:0 2px 0 #ae784f}
-    button:focus-visible{outline:3px solid white;outline-offset:5px}
-    button:disabled{background:#a8d6ad;box-shadow:0 6px 0 #648c6b;cursor:default;transform:none}
-    @media(max-width:390px){.landscape{height:210px}.tower{left:47%}.b7{right:67px}}
-    @media(prefers-reduced-motion:reduce){.bus{animation:none}}
+    :root{color-scheme:dark}
+    body{margin:0;min-height:100svh;display:grid;place-items:center;padding:22px;
+      overflow-x:hidden;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+      color:#f5f3ff;background:
+      radial-gradient(ellipse at 50% 100%,#24356b 0%,#111a3c 42%,#080d20 78%);
+    }
+    body:before,body:after{content:"";position:fixed;pointer-events:none;border-radius:50%;filter:blur(2px)}
+    body:before{width:420px;height:420px;right:-180px;top:-210px;background:#4c35a044}
+    body:after{width:360px;height:360px;left:-180px;bottom:-210px;background:#00b9c522}
+    .scene{position:relative;width:min(100%,520px);padding:clamp(18px,5vw,30px);
+      overflow:hidden;text-align:center;border:1px solid #a6b5ff26;border-radius:28px;
+      background:linear-gradient(155deg,#182343eF,#10182ff2 62%,#111d39f5);
+      box-shadow:0 28px 90px #020611a8,inset 0 1px #ffffff12}
+    .eyebrow{display:flex;align-items:center;justify-content:center;gap:9px;margin:2px 0 15px;
+      color:#8fa8d9;font-size:.67rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+    .eyebrow:before,.eyebrow:after{content:"";width:24px;height:1px;background:#53658d}
+    h1{max-width:410px;margin:0 auto 23px;font-size:clamp(2rem,8vw,3.15rem);
+      line-height:.99;letter-spacing:-.065em;font-weight:850;text-wrap:balance;
+      color:#fbfaff;text-shadow:0 3px 24px #8c8bff35}
+    .city{position:relative;height:clamp(260px,66vw,340px);margin:0 -10px 24px;overflow:hidden;
+      border-radius:18px;background:
+      radial-gradient(ellipse at 52% 74%,#ff9b6c44 0%,transparent 48%),
+      linear-gradient(180deg,#111b3b 0%,#202d58 58%,#39416b 100%)}
+    .stars{position:absolute;inset:0;background-image:
+      radial-gradient(1.5px 1.5px at 8% 16%,#fff 99%,transparent),
+      radial-gradient(1px 1px at 18% 34%,#c9dcff 99%,transparent),
+      radial-gradient(1.5px 1.5px at 31% 12%,#fff 99%,transparent),
+      radial-gradient(1px 1px at 43% 27%,#fff 99%,transparent),
+      radial-gradient(1.5px 1.5px at 65% 13%,#fff 99%,transparent),
+      radial-gradient(1px 1px at 78% 30%,#dce7ff 99%,transparent),
+      radial-gradient(1.5px 1.5px at 91% 17%,#fff 99%,transparent),
+      radial-gradient(1px 1px at 56% 42%,#fff 99%,transparent)}
+    .moon{position:absolute;top:34px;right:13%;width:48px;height:48px;border-radius:50%;
+      background:#e8e9ff;box-shadow:0 0 18px #c4d4ff88,0 0 55px #a5baff55}
+    .moon:after{content:"";position:absolute;top:-5px;left:13px;width:47px;height:47px;
+      border-radius:50%;background:#172344}
+    .glow{position:absolute;left:0;right:0;bottom:75px;height:95px;
+      background:linear-gradient(180deg,transparent,#ff9c7b20 65%,#ff9c7b08)}
+    .skyline{position:absolute;left:0;right:0;bottom:69px;height:190px}
+    .building{position:absolute;bottom:0;border:1px solid #182342;
+      background-color:#182543;
+      background-image:repeating-linear-gradient(90deg,transparent 0 10px,#f9c87988 11px 13px),
+       repeating-linear-gradient(0deg,transparent 0 13px,#f9c87955 14px 16px)}
+    .a{left:-5px;width:13%;height:100px}
+    .b{left:10%;width:14%;height:145px;background-color:#202b4c}
+    .c{left:23%;width:10%;height:117px}
+    .d{left:32%;width:14%;height:166px;background-color:#202b4b}
+    .e{left:44%;width:10%;height:125px}
+    .f{right:29%;width:12%;height:142px}
+    .g{right:17%;width:15%;height:174px;background-color:#1b2749}
+    .h{right:5%;width:13%;height:112px}
+    .i{right:-5%;width:11%;height:151px}
+    .tower{position:absolute;left:49%;bottom:0;width:39px;height:204px;
+      background:linear-gradient(90deg,#182342,#4a557b 48%,#20294b);
+      clip-path:polygon(43% 0,57% 0,61% 7%,61% 100%,0 100%,0 7%)}
+    .tower:before{content:"";position:absolute;left:18px;top:0;width:3px;height:100%;
+      background:#ffd58c99;box-shadow:0 0 9px #ffd58c}
+    .tower:after{content:"";position:absolute;left:8px;right:8px;top:17px;height:3px;
+      background:#f8d89c;box-shadow:0 10px #f8d89c66,0 20px #f8d89c55}
+    .palm{position:absolute;z-index:3;bottom:68px;width:5px;height:94px;
+      border-radius:5px;background:#101a34;transform:rotate(5deg);transform-origin:bottom}
+    .palm:before{content:"";position:absolute;left:-27px;top:-8px;width:58px;height:32px;
+      border-top:5px solid #111c36;border-radius:50%;
+      box-shadow:0 -8px 0 -2px #111c36,0 8px 0 -2px #111c36}
+    .palm.left{left:8%;height:85px}
+    .palm.right{right:8%;height:105px;transform:rotate(-7deg)}
+    .road{position:absolute;left:0;right:0;bottom:0;height:75px;
+      background:linear-gradient(180deg,#252d49,#0d1429);border-top:2px solid #7482a6}
+    .road:before{content:"";position:absolute;left:0;right:0;top:39px;
+      border-top:2px dashed #b8c1df77}
+    .curb{position:absolute;left:0;right:0;bottom:73px;height:8px;
+      background:repeating-linear-gradient(90deg,#d2d5e5 0 24px,#68718f 24px 48px)}
+    .reflection{position:absolute;z-index:1;bottom:18px;left:13%;width:78%;height:28px;
+      background:linear-gradient(90deg,transparent,#f0a65b30 28%,#5ce7ed38 68%,transparent);
+      filter:blur(10px)}
+    .bus{position:absolute;z-index:4;bottom:57px;left:calc(50% - 91px);width:182px;height:83px;
+      border:2px solid #182440;border-radius:13px 17px 5px 5px;
+      background:linear-gradient(180deg,#f4c66f 0 72%,#c98745 72%);
+      box-shadow:0 8px 0 #111a32,0 0 25px #ffbd6540;
+      animation:cruise 3.5s ease-in-out infinite}
+    .bus:before{content:"";position:absolute;left:11px;top:12px;width:109px;height:33px;
+      border:3px solid #253653;border-radius:5px;
+      background:linear-gradient(135deg,#9ed8dc,#425d80)}
+    .bus:after{content:"";position:absolute;right:10px;top:17px;width:34px;height:30px;
+      border:2px solid #293957;border-radius:3px;
+      background:repeating-linear-gradient(90deg,#8ac5d0 0 14px,#293957 14px 17px)}
+    .route{position:absolute;z-index:2;right:17px;top:3px;color:#28344d;
+      font-size:7px;font-weight:950;letter-spacing:.08em}
+    .wheel{position:absolute;bottom:-11px;width:25px;height:25px;border:4px solid #d6d9e7;
+      border-radius:50%;background:#111a2d;box-shadow:0 0 0 2px #111a2d}
+    .wheel.left{left:22px}.wheel.right{right:22px}
+    @keyframes cruise{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    button{position:relative;width:100%;min-height:58px;padding:17px 14px;border:1px solid #b7ffff66;
+      border-radius:13px;background:linear-gradient(135deg,#8af1e9,#62d8db);
+      color:#092332;box-shadow:0 5px 0 #278d9a,0 12px 28px #42dce433;
+      font:850 clamp(.86rem,3.8vw,1rem) ui-sans-serif,system-ui,sans-serif;
+      letter-spacing:.015em;cursor:pointer;transition:transform .15s,filter .15s}
+    button:hover{filter:brightness(1.07);transform:translateY(-2px)}
+    button:active{transform:translateY(3px);box-shadow:0 2px 0 #278d9a}
+    button:focus-visible{outline:3px solid #fff;outline-offset:5px}
+    button:disabled{background:linear-gradient(135deg,#b6f3c9,#7ed9b5);border-color:#d5ffe366;
+      box-shadow:0 5px 0 #438e7a;cursor:default;transform:none}
+    @media(max-width:390px){.scene{padding:18px 16px}.city{margin-left:-7px;margin-right:-7px}.tower{left:47%}}
+    @media(prefers-reduced-motion:reduce){.bus{animation:none}button{transition:none}}
   </style>
 </head>
 <body>
   <main class="scene">
+    <div class="eyebrow">Los Angeles · Night service</div>
     <h1>Are you on the bus yet?</h1>
-    <div class="landscape" aria-hidden="true">
-      <div class="sun"></div><div class="haze"></div>
+    <div class="city" aria-hidden="true">
+      <div class="stars"></div><div class="moon"></div><div class="glow"></div>
       <div class="skyline">
-        <i class="building b1"></i><i class="building b2"></i><i class="building b3"></i>
-        <i class="building b4"></i><i class="building b5"></i><i class="building b6"></i>
-        <i class="building b7"></i><i class="building b8"></i><i class="building b9"></i>
+        <i class="building a"></i><i class="building b"></i><i class="building c"></i>
+        <i class="building d"></i><i class="building e"></i><i class="building f"></i>
+        <i class="building g"></i><i class="building h"></i><i class="building i"></i>
         <i class="tower"></i>
       </div>
       <i class="palm left"></i><i class="palm right"></i>
-      <div class="sidewalk"></div><div class="street"></div>
-      <div class="bus"><i class="wheel left"></i><i class="wheel right"></i></div>
+      <div class="curb"></div><div class="road"></div><div class="reflection"></div>
+      <div class="bus"><span class="route">DOWNTOWN</span><i class="wheel left"></i><i class="wheel right"></i></div>
     </div>
     <button id="checkin" type="button">Press when you're on the bus</button>
   </main>

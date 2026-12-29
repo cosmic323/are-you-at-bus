@@ -101,6 +101,22 @@
     button:focus-visible{outline:3px solid #fff;outline-offset:5px}
     button:disabled{background:linear-gradient(135deg,#b6f3c9,#7ed9b5);border-color:#d5ffe366;
       color:#103d31;box-shadow:0 5px 0 #438e7a;cursor:default;transform:none}
+    .quest{margin:0 0 18px;padding:18px;text-align:left;border:1px solid #8fa5d533;border-radius:16px;background:#0b1429a8}
+    .quest-kicker{margin:0 0 7px;color:#f4c66f;font-size:.65rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+    .quest h2{margin:0 0 7px;color:#fff5df;font-size:1.2rem;letter-spacing:-.03em}
+    .quest-copy{margin:0 0 14px;color:#b7c3df;font-size:.83rem;line-height:1.5}
+    .tasks{display:grid;gap:9px}
+    .task{display:flex;align-items:flex-start;gap:10px;padding:10px 11px;border:1px solid #8295bf25;border-radius:11px;background:#ffffff06;color:#e6eafa;font-size:.82rem;line-height:1.4;cursor:pointer}
+    .task input{width:18px;height:18px;flex:0 0 18px;margin:1px 0 0;accent-color:#f4c66f}
+    .task:has(input:checked){color:#8fa3c8;text-decoration:line-through;text-decoration-color:#8fa3c8}
+    .progress-wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 7px;color:#aebcdb;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .track{height:7px;overflow:hidden;border-radius:20px;background:#ffffff16}
+    .fill{width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#f4b94f,#a8e6c5);transition:width .25s}
+    .reward{display:none;margin-top:14px;padding:14px;border:1px solid #8ee2bd55;border-radius:12px;background:#8ee2bd12;color:#d6ffea;text-align:center;line-height:1.5}
+    .reward.show{display:block;animation:pop .35s ease-out}
+    .reward strong{display:block;margin-bottom:4px;color:#a8f0c9;font-size:.9rem}
+    .safety{margin:12px 0 0;color:#8292b5;font-size:.68rem;line-height:1.45;text-align:center}
+    @keyframes pop{from{opacity:0;transform:translateY(7px) scale(.98)}to{opacity:1;transform:none}}
     @media(max-width:390px){.scene{padding:18px 16px}.city{margin-left:-7px;margin-right:-7px}.tower{left:47%}}
     @media(prefers-reduced-motion:reduce){.bus,.monkey{animation:none}button{transition:none}}
   </style>
@@ -109,7 +125,7 @@
   <main class="scene">
     <div class="eyebrow">Side Quest · 01</div>
     <h1>Catch the Bus</h1>
-    <p class="objective"><strong>OBJECTIVE:</strong> Board your ride and check in.</p>
+    <p class="objective"><strong>OBJECTIVE:</strong> Complete today's tiny adventure.</p>
     <div class="city" aria-hidden="true">
       <div class="stars"></div><div class="moon"></div><div class="glow"></div>
       <div class="skyline">
@@ -122,15 +138,38 @@
       <div class="curb"></div><div class="road"></div><div class="reflection"></div>
       <div class="bus"><span class="monkey">🐒</span><span class="route">QUEST 01</span><i class="wheel left"></i><i class="wheel right"></i></div>
     </div>
-    <button id="checkin" type="button">Complete quest · I'm on the bus</button>
+    <section class="quest" aria-labelledby="quest-title">
+      <p class="quest-kicker">Today's mission · 3 clues</p>
+      <h2 id="quest-title">The Passenger Detective 🕵️</h2>
+      <p class="quest-copy">Your mission: turn an ordinary ride into a tiny adventure. Spot these three things and check them off. No photos or talking to strangers required—just use your imagination.</p>
+      <div class="tasks">
+        <label class="task"><input type="checkbox"> <span><strong>Color scout:</strong> Find the most unexpectedly beautiful color you can see.</span></label>
+        <label class="task"><input type="checkbox"> <span><strong>Secret sign:</strong> Spot a sign, sticker, or symbol. What secret message would it send?</span></label>
+        <label class="task"><input type="checkbox"> <span><strong>Main character moment:</strong> Notice one little thing that makes this ride feel like a movie scene.</span></label>
+      </div>
+      <div class="progress-wrap"><span>Quest progress</span><span id="progress-label">0 / 3 clues</span></div>
+      <div class="track" role="progressbar" aria-label="Quest progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" id="progress"><div class="fill" id="fill"></div></div>
+      <div class="reward" id="reward" role="status" aria-live="polite">
+        <strong>🏆 QUEST COMPLETE · Certified City Explorer</strong>
+        You turned a regular bus ride into a story. Your reward: one imaginary crown, unlimited bragging rights, and a very proud monkey. 👑🐒
+      </div>
+      <p class="safety">Stay comfy, stay aware of your surroundings, and never do anything that distracts you from travelling safely.</p>
+    </section>
   </main>
   <script>
-    const button=document.getElementById('checkin');
-    button.addEventListener('click',()=>{
-      button.textContent='✓ Quest complete!';
-      button.disabled=true;
-      button.setAttribute('aria-label','Quest complete');
-    });
+    const tasks=[...document.querySelectorAll('.task input')];
+    const label=document.getElementById('progress-label');
+    const fill=document.getElementById('fill');
+    const progress=document.getElementById('progress');
+    const reward=document.getElementById('reward');
+    function updateQuest(){
+      const done=tasks.filter(task=>task.checked).length;
+      label.textContent=done+' / 3 clues';
+      fill.style.width=(done/3*100)+'%';
+      progress.setAttribute('aria-valuenow',String(done));
+      if(done===3) reward.classList.add('show');
+    }
+    tasks.forEach(task=>task.addEventListener('change',updateQuest));
   </script>
 </body>
 </html>

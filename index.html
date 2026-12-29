@@ -3,147 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#172b36">
+<meta name="theme-color" content="#233c35">
 <title>Rainy Evening</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#172b36}
-body{min-height:100svh}
-.scene{position:relative;width:100%;height:100svh;min-height:100%;overflow:hidden;background:#253d49}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#233c35}
+.scene{position:relative;width:100%;height:100svh;min-height:100%;overflow:hidden;background:#344d43}
 svg{display:block;width:100%;height:100%;object-fit:cover}
-.rain{position:absolute;inset:-15% -8%;pointer-events:none;opacity:.5;background-image:repeating-linear-gradient(105deg,transparent 0 34px,#c6d9d966 35px,#c6d9d966 36px,transparent 37px 76px);background-size:110px 170px;animation:rainfall .72s linear infinite}
-.rain.far{opacity:.22;background-size:160px 220px;animation-duration:1.1s;transform:translateX(18px)}
-@keyframes rainfall{from{background-position:0 0}to{background-position:-30px 170px}}
-.ripple{transform-box:fill-box;transform-origin:center;animation:ripple 3.8s ease-out infinite}
-.ripple:nth-of-type(2){animation-delay:1.3s}.ripple:nth-of-type(3){animation-delay:2.4s}
-@keyframes ripple{0%{transform:scale(.35);opacity:.55}100%{transform:scale(1.5);opacity:0}}
+.rain{position:absolute;inset:-15% -8%;pointer-events:none;opacity:.38;background-image:repeating-linear-gradient(105deg,transparent 0 36px,#d7e5dd66 37px,#d7e5dd66 38px,transparent 39px 82px);background-size:115px 175px;animation:rainfall .78s linear infinite}
+.rain.far{opacity:.19;background-size:170px 230px;animation-duration:1.2s;transform:translateX(20px)}
+@keyframes rainfall{from{background-position:0 0}to{background-position:-28px 175px}}
 .glow{animation:glow 5s ease-in-out infinite alternate}
-@keyframes glow{from{opacity:.65}to{opacity:.95}}
-@media(prefers-reduced-motion:reduce){.rain,.ripple,.glow{animation:none}}
+.ripple{transform-box:fill-box;transform-origin:center;animation:ripple 4s ease-out infinite}
+.ripple.delay{animation-delay:1.7s}
+@keyframes ripple{0%{transform:scale(.35);opacity:.5}100%{transform:scale(1.6);opacity:0}}
+@keyframes glow{from{opacity:.7}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.rain,.glow,.ripple{animation:none}}
 </style>
 </head>
 <body>
-<main class="scene" aria-label="A quiet, rainy evening at a bus stop">
-<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A warmly lit bus shelter on a rainy, tree-lined city street at dusk">
+<main class="scene" aria-label="A quiet countryside bus stop in the rain">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A small countryside bus shelter beneath deep green trees on a rainy evening">
 <defs>
- <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#263d51"/><stop offset=".52" stop-color="#526b70"/><stop offset="1" stop-color="#a0a08a"/></linearGradient>
- <linearGradient id="road" x2="0" y2="1"><stop stop-color="#52636a"/><stop offset=".4" stop-color="#354b55"/><stop offset="1" stop-color="#182d39"/></linearGradient>
- <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#d6e4d7" stop-opacity=".28"/><stop offset=".5" stop-color="#b7d2d0" stop-opacity=".07"/><stop offset="1" stop-color="#e4d8ae" stop-opacity=".2"/></linearGradient>
- <linearGradient id="lamp" x2="0" y2="1"><stop stop-color="#fff0b6" stop-opacity=".75"/><stop offset="1" stop-color="#ffe0a0" stop-opacity="0"/></linearGradient>
- <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#52636a"/><stop offset="1" stop-color="#263c46"/></linearGradient>
- <radialGradient id="warmth"><stop stop-color="#ffdfa0" stop-opacity=".75"/><stop offset="1" stop-color="#ffd58b" stop-opacity="0"/></radialGradient>
- <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
- <filter id="soft2"><feGaussianBlur stdDeviation="5"/></filter>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#536c69"/><stop offset=".55" stop-color="#84968a"/><stop offset="1" stop-color="#a8ad94"/></linearGradient>
+ <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#476c59"/><stop offset="1" stop-color="#294a3e"/></linearGradient>
+ <linearGradient id="road" x2="0" y2="1"><stop stop-color="#63736b"/><stop offset=".55" stop-color="#394f49"/><stop offset="1" stop-color="#1e3834"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#d8e6d7" stop-opacity=".48"/><stop offset=".55" stop-color="#c4d8c9" stop-opacity=".12"/><stop offset="1" stop-color="#e6d9b7" stop-opacity=".3"/></linearGradient>
+ <linearGradient id="amber" x2="0" y2="1"><stop stop-color="#ffe9b5" stop-opacity=".95"/><stop offset="1" stop-color="#ffd58b" stop-opacity="0"/></linearGradient>
+ <radialGradient id="pool"><stop stop-color="#f5d89a" stop-opacity=".65"/><stop offset="1" stop-color="#f5d89a" stop-opacity="0"/></radialGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="24"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="7"/></filter>
 </defs>
-<!-- cloudy evening sky -->
+<!-- overcast sky and distant mist -->
 <rect width="1440" height="900" fill="url(#sky)"/>
-<path d="M0 190Q190 115 360 180T720 155T1080 175T1440 130V400H0Z" fill="#243e4d" opacity=".36"/>
-<path d="M0 280Q260 210 480 260T930 240T1440 260V440H0Z" fill="#b3b5a0" opacity=".13"/>
-<!-- distant rainy hills and rooftops -->
-<path d="M0 430Q180 320 360 405T720 390T1100 370T1440 400V620H0Z" fill="#405b59"/>
-<path d="M0 470Q190 390 360 452T740 425T1100 438T1440 420V640H0Z" fill="#344f50"/>
-<g fill="#263f47" opacity=".92">
- <path d="M0 470L80 405 160 470V550H0Z"/><path d="M150 480L235 415 330 480V555H150Z"/>
- <path d="M1030 455L1120 380 1210 455V560H1030Z"/><path d="M1190 460L1290 390 1400 460V570H1190Z"/>
+<path d="M0 180Q210 100 390 165T760 150T1120 175T1440 120V430H0Z" fill="#d1d5c2" opacity=".18"/>
+<path d="M0 300Q250 230 470 280T900 255T1440 270V500H0Z" fill="#e2e1ce" opacity=".16"/>
+<!-- distant wooded ridges -->
+<path d="M0 455Q190 330 380 420T760 390T1120 420T1440 350V650H0Z" fill="#587766"/>
+<path d="M0 500Q220 390 440 470T850 440T1200 455T1440 410V680H0Z" fill="url(#hill)"/>
+<path d="M0 555Q240 465 450 535T850 510T1200 530T1440 490V700H0Z" fill="#315644"/>
+<!-- far trees -->
+<g fill="#294b3d" opacity=".9">
+ <path d="M0 360L45 235 88 350 130 205 176 360 220 250 270 390V650H0Z"/>
+ <path d="M1090 400L1140 245 1190 390 1240 190 1290 385 1340 245 1390 390 1440 275V670H1090Z"/>
 </g>
-<!-- soft windows in the far neighborhood -->
-<g fill="#f6d89c" opacity=".62">
- <rect x="74" y="470" width="12" height="22"/><rect x="112" y="470" width="12" height="22"/>
- <rect x="208" y="478" width="14" height="22"/><rect x="260" y="478" width="14" height="22"/>
- <rect x="1100" y="460" width="13" height="24"/><rect x="1150" y="460" width="13" height="24"/>
- <rect x="1270" y="468" width="14" height="23"/><rect x="1330" y="468" width="14" height="23"/>
+<!-- soft mist between trees -->
+<path d="M0 480Q300 430 560 480T1080 470T1440 455V590Q1120 550 850 580T300 570T0 590Z" fill="#d6ddc9" opacity=".14" filter="url(#soft)"/>
+<!-- road disappearing into the trees -->
+<path d="M490 520Q700 490 910 520L1440 900H0Z" fill="url(#road)"/>
+<path d="M680 530Q720 520 760 530L940 900H510Z" fill="#718076" opacity=".14"/>
+<path d="M705 555L690 600M740 660L730 705M780 790L775 850" stroke="#d2d6c5" stroke-opacity=".18" stroke-width="5" stroke-linecap="round"/>
+<!-- lush framing canopy -->
+<g fill="#1e4034">
+ <path d="M0 0H310Q240 65 285 130Q185 145 245 225Q145 245 205 325Q105 355 165 445Q75 475 115 560H0Z"/>
+ <path d="M1440 0H1170Q1240 70 1190 145Q1290 165 1225 250Q1330 275 1260 355Q1360 390 1300 475Q1390 510 1350 580H1440Z"/>
 </g>
-<!-- trees framing the scene -->
-<g fill="#1c3939">
- <path d="M0 0H190Q130 50 176 112Q92 122 156 198Q60 220 120 300Q30 320 90 400Q20 440 70 515H0Z"/>
- <path d="M1440 0H1270Q1335 55 1285 125Q1370 140 1305 218Q1400 240 1340 315Q1420 345 1370 420Q1430 450 1390 520H1440Z"/>
+<g fill="#315b43">
+ <ellipse cx="95" cy="90" rx="190" ry="105"/><ellipse cx="230" cy="185" rx="155" ry="95"/><ellipse cx="100" cy="310" rx="180" ry="110"/><ellipse cx="220" cy="420" rx="150" ry="95"/>
+ <ellipse cx="1350" cy="90" rx="190" ry="110"/><ellipse cx="1210" cy="205" rx="165" ry="100"/><ellipse cx="1350" cy="330" rx="175" ry="110"/><ellipse cx="1240" cy="445" rx="150" ry="95"/>
 </g>
-<g fill="#2a5148" opacity=".95">
- <ellipse cx="85" cy="110" rx="160" ry="94"/><ellipse cx="175" cy="205" rx="132" ry="86"/><ellipse cx="70" cy="300" rx="150" ry="95"/>
- <ellipse cx="1360" cy="110" rx="160" ry="100"/><ellipse cx="1280" cy="220" rx="145" ry="95"/><ellipse cx="1380" cy="330" rx="150" ry="100"/>
+<g fill="#497453" opacity=".8">
+ <ellipse cx="60" cy="80" rx="100" ry="55"/><ellipse cx="190" cy="165" rx="105" ry="58"/><ellipse cx="55" cy="285" rx="110" ry="65"/>
+ <ellipse cx="1380" cy="85" rx="110" ry="60"/><ellipse cx="1245" cy="175" rx="105" ry="58"/><ellipse cx="1390" cy="300" rx="110" ry="65"/>
 </g>
-<g fill="#3e6955" opacity=".8">
- <ellipse cx="48" cy="92" rx="92" ry="54"/><ellipse cx="145" cy="180" rx="86" ry="55"/><ellipse cx="40" cy="270" rx="100" ry="58"/>
- <ellipse cx="1390" cy="90" rx="95" ry="60"/><ellipse cx="1295" cy="180" rx="92" ry="60"/><ellipse cx="1400" cy="280" rx="96" ry="62"/>
+<!-- a few hanging leaves catching rain -->
+<g stroke="#6f9870" stroke-width="5" stroke-linecap="round" opacity=".8">
+ <path d="M80 0Q110 65 90 125M170 0Q190 55 165 105M1280 0Q1255 60 1270 120M1380 0Q1350 55 1370 110"/>
 </g>
-<!-- road and wet pavement -->
-<path d="M0 550Q370 510 720 548T1440 530V900H0Z" fill="url(#road)"/>
-<path d="M0 615Q360 590 720 610T1440 592" fill="none" stroke="#9ba9a0" stroke-opacity=".22" stroke-width="5"/>
-<path d="M0 735Q350 700 720 725T1440 700" fill="none" stroke="#b8c2b3" stroke-opacity=".14" stroke-width="4"/>
-<g fill="#b9c6b7" opacity=".18" filter="url(#soft2)">
- <path d="M0 670Q260 640 470 668L520 700Q250 690 0 720Z"/>
- <path d="M840 650Q1120 620 1440 650L1440 688Q1120 668 860 700Z"/>
- <path d="M480 800Q700 770 960 802L1020 835Q700 820 470 850Z"/>
-</g>
-<!-- puddle reflections from shelter light -->
-<ellipse cx="635" cy="735" rx="330" ry="92" fill="#f5cf8b" opacity=".12" filter="url(#soft)"/>
-<path d="M370 700Q550 675 820 706M430 744Q590 726 790 746M520 790Q690 775 870 795" fill="none" stroke="#f3d49a" stroke-opacity=".3" stroke-width="5" stroke-linecap="round"/>
-<path d="M1020 690Q1160 675 1330 696M1080 735Q1200 720 1380 738" fill="none" stroke="#9ac5c5" stroke-opacity=".25" stroke-width="5" stroke-linecap="round"/>
-<!-- shelter pool of amber light -->
-<ellipse class="glow" cx="600" cy="510" rx="330" ry="300" fill="url(#warmth)" filter="url(#soft)"/>
-<!-- bus shelter: old-fashioned, simple, welcoming -->
+<!-- small old-fashioned shelter, tucked to the right of the road -->
+<ellipse class="glow" cx="1010" cy="570" rx="280" ry="250" fill="url(#pool)" filter="url(#blur)"/>
 <g>
- <!-- back glass panel -->
- <path d="M250 390L890 390L920 710L245 710Z" fill="url(#glass)" stroke="#344d54" stroke-width="12"/>
- <path d="M270 412L868 412L890 685L267 685Z" fill="#c6d9d1" opacity=".06"/>
- <!-- rear glass divisions -->
- <path d="M465 402L465 698M685 402L685 698" stroke="#9bb6b1" stroke-opacity=".55" stroke-width="7"/>
- <path d="M275 430L870 430" stroke="#e1e6d2" stroke-opacity=".2" stroke-width="3"/>
- <!-- roof -->
- <path d="M210 386Q220 350 265 344L875 344Q920 350 940 386L905 408H245Z" fill="url(#roof)" stroke="#203940" stroke-width="10"/>
- <path d="M255 365Q570 340 895 365" fill="none" stroke="#9aa99a" stroke-opacity=".45" stroke-width="6"/>
- <!-- glowing underside -->
- <path d="M280 400H870" stroke="#ffe6ae" stroke-width="8" stroke-linecap="round" class="glow"/>
- <path d="M570 405L460 660H760L650 405Z" fill="url(#lamp)" opacity=".4"/>
- <!-- posts -->
- <path d="M250 390L250 760M900 390L900 760" stroke="#243d45" stroke-width="18"/>
- <path d="M256 400L256 752M894 400L894 752" stroke="#9aa79a" stroke-opacity=".45" stroke-width="4"/>
- <!-- bench seat and legs -->
- <path d="M340 595Q565 580 790 595L790 619Q565 608 340 620Z" fill="#916d4c" stroke="#473e36" stroke-width="7"/>
- <path d="M360 622L350 692M770 620L782 690" stroke="#38464a" stroke-width="13"/>
- <path d="M342 590Q565 570 790 590" stroke="#d0a477" stroke-width="5" fill="none"/>
- <!-- side panel -->
- <path d="M910 410L1000 430L990 735L910 755Z" fill="#6b8b84" fill-opacity=".17" stroke="#334c50" stroke-width="9"/>
+ <!-- back panel -->
+ <path d="M790 390L1225 390L1245 690L780 690Z" fill="url(#glass)" stroke="#314a40" stroke-width="12"/>
+ <path d="M1000 400V684M1210 400L1225 684" stroke="#a8c0ae" stroke-opacity=".55" stroke-width="6"/>
+ <!-- pitched roof -->
+ <path d="M755 397L835 330Q1000 290 1190 335L1270 398L1230 418H790Z" fill="#344b3e" stroke="#203a31" stroke-width="10" stroke-linejoin="round"/>
+ <path d="M825 345Q1010 305 1190 350" fill="none" stroke="#8da08a" stroke-opacity=".55" stroke-width="7"/>
+ <!-- warm lamp under eaves -->
+ <path d="M835 410H1215" stroke="#ffe6ad" stroke-width="9" stroke-linecap="round" class="glow"/>
+ <path d="M1015 414L910 665H1135L1040 414Z" fill="url(#amber)" opacity=".55"/>
+ <!-- timber posts -->
+ <path d="M790 405V735M1230 405V735" stroke="#263f35" stroke-width="18"/>
+ <path d="M798 410V730M1222 410V730" stroke="#a4b39a" stroke-opacity=".4" stroke-width="4"/>
+ <!-- simple wooden bench -->
+ <path d="M865 575Q1005 560 1150 575L1150 600Q1005 588 865 602Z" fill="#936f4d" stroke="#4a493b" stroke-width="7"/>
+ <path d="M885 602L875 675M1125 600L1138 675" stroke="#34463c" stroke-width="12"/>
+ <path d="M870 570Q1005 555 1145 570" fill="none" stroke="#d2a579" stroke-width="5"/>
+ <!-- shelter side wall -->
+ <path d="M1235 405L1300 430L1290 710L1235 735Z" fill="#76907b" fill-opacity=".2" stroke="#314a40" stroke-width="9"/>
 </g>
-<!-- bus stop pole and simple round transit marker, no lettering -->
+<!-- a simple round, unlettered stop marker -->
 <g>
- <path d="M1030 420V790" stroke="#263f47" stroke-width="13"/>
- <path d="M1030 430V785" stroke="#9ba89a" stroke-opacity=".65" stroke-width="3"/>
- <circle cx="1030" cy="402" r="36" fill="#e3d9bd" stroke="#344f53" stroke-width="8"/>
- <circle cx="1030" cy="402" r="22" fill="#6f8c82"/>
- <path d="M1016 402H1044M1030 388V416" stroke="#f0e8cf" stroke-width="5" stroke-linecap="round"/>
+ <path d="M1320 390V760" stroke="#2b4539" stroke-width="13"/>
+ <circle cx="1320" cy="375" r="34" fill="#e3dfc9" stroke="#3d5b49" stroke-width="8"/>
+ <circle cx="1320" cy="375" r="19" fill="#77927b"/>
+ <path d="M1307 375H1333" stroke="#f5edda" stroke-width="5" stroke-linecap="round"/>
 </g>
-<!-- foreground curb, wet leaves and grass -->
-<path d="M0 805Q250 780 480 804T960 800T1440 790V900H0Z" fill="#1d3739"/>
-<path d="M0 818Q340 795 700 818T1440 806" fill="none" stroke="#87988b" stroke-opacity=".45" stroke-width="7"/>
-<g fill="#78916b" opacity=".8">
- <path d="M35 840q25 -45 42 -4q-22 1 -42 4M95 865q30 -48 49 -8q-25 2 -49 8M1170 850q30 -48 50 -6q-27 2 -50 6M1300 866q26 -44 43 -3q-22 2 -43 3"/>
+<!-- wet verge and puddles -->
+<path d="M0 760Q260 720 490 760T950 750T1440 740V900H0Z" fill="#203b34"/>
+<path d="M0 790Q300 755 560 790T1060 780T1440 770" fill="none" stroke="#a7b6a3" stroke-opacity=".35" stroke-width="6"/>
+<ellipse cx="1020" cy="790" rx="300" ry="70" fill="#f4d69a" opacity=".16" filter="url(#blur)"/>
+<path d="M760 765Q930 745 1160 770M800 810Q980 795 1190 814M920 850Q1070 838 1240 852" fill="none" stroke="#f1d59c" stroke-opacity=".32" stroke-width="5" stroke-linecap="round"/>
+<path d="M100 825Q270 800 430 825M180 865Q340 850 480 868" fill="none" stroke="#a8c5b8" stroke-opacity=".22" stroke-width="5" stroke-linecap="round"/>
+<!-- wet leaves along the verge -->
+<g fill="#66885a">
+ <path d="M35 850q28 -55 52 -8q-28 4 -52 8M110 875q30 -48 52 -5q-25 3 -52 5M520 850q28 -48 48 -4q-25 4 -48 4M1360 845q30 -52 50 -6q-27 3 -50 6"/>
 </g>
-<g fill="#b78a62" opacity=".8">
- <path d="M180 835q20 -16 36 2q-19 15 -36 -2M1080 835q20 -16 36 2q-19 15 -36 -2M1370 820q20 -16 36 2q-19 15 -36 -2"/>
+<g fill="#a17e58" opacity=".8">
+ <path d="M230 842q20 -18 38 2q-20 16 -38 -2M1160 850q22 -18 40 2q-21 16 -40 -2"/>
 </g>
-<!-- foreground branches and leaves -->
-<g fill="#1b3a36">
- <path d="M0 0Q90 55 160 160Q100 110 0 100Z"/><path d="M1440 0Q1350 60 1290 160Q1360 105 1440 100Z"/>
+<!-- rainfall streaks at varying depths -->
+<g stroke="#e0e9df" stroke-linecap="round">
+ <g stroke-width="3" stroke-opacity=".22"><path d="M110 170l-28 82M300 70l-25 78M470 220l-27 80M650 110l-25 78M850 190l-27 82M1060 90l-25 78M1260 180l-28 82M1400 80l-25 78"/></g>
+ <g stroke-width="2" stroke-opacity=".35"><path d="M210 390l-20 58M390 340l-20 60M580 420l-20 58M760 320l-20 58M970 360l-20 60M1150 300l-20 60M1340 430l-20 60"/></g>
 </g>
-<g fill="#4c7658" opacity=".8">
- <ellipse cx="95" cy="65" rx="70" ry="28" transform="rotate(28 95 65)"/>
- <ellipse cx="1345" cy="72" rx="75" ry="29" transform="rotate(-25 1345 72)"/>
- <ellipse cx="55" cy="150" rx="64" ry="25" transform="rotate(20 55 150)"/>
- <ellipse cx="1390" cy="155" rx="65" ry="25" transform="rotate(-20 1390 155)"/>
+<!-- gentle rings in the puddles -->
+<g fill="none" stroke="#d7e3d8" stroke-width="2">
+ <ellipse class="ripple" cx="360" cy="815" rx="26" ry="6"/><ellipse class="ripple delay" cx="360" cy="815" rx="26" ry="6"/>
+ <ellipse class="ripple" cx="1080" cy="820" rx="35" ry="7"/><ellipse class="ripple delay" cx="1080" cy="820" rx="35" ry="7"/>
 </g>
-<!-- falling rain streaks -->
-<g stroke="#d4e3dc" stroke-opacity=".34" stroke-width="2.5" stroke-linecap="round">
- <path d="M110 220l-25 72M250 80l-24 72M385 190l-25 76M530 35l-24 72M690 165l-25 75M825 75l-25 75M980 205l-25 75M1140 85l-25 76M1280 190l-25 76M1390 70l-25 76"/>
-</g>
-<!-- tiny rain rings in foreground puddles -->
-<g fill="none" stroke="#c8d8d1" stroke-width="2">
- <ellipse class="ripple" cx="310" cy="785" rx="25" ry="6"/><ellipse class="ripple" cx="310" cy="785" rx="25" ry="6"/>
- <ellipse class="ripple" cx="1120" cy="760" rx="32" ry="7"/><ellipse class="ripple" cx="1120" cy="760" rx="32" ry="7"/>
- <ellipse class="ripple" cx="760" cy="850" rx="22" ry="5"/><ellipse class="ripple" cx="760" cy="850" rx="22" ry="5"/>
-</g>
-<!-- soft vignette -->
-<rect width="1440" height="900" fill="none" stroke="#101f2a" stroke-opacity=".35" stroke-width="100"/>
+<!-- soft edge falloff -->
+<rect width="1440" height="900" fill="none" stroke="#172b25" stroke-opacity=".3" stroke-width="110"/>
 </svg>
 <div class="rain far"></div><div class="rain"></div>
 </main>
